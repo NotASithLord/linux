@@ -2367,13 +2367,15 @@ impl Firmware {
             super::recovery::logic::FIRMWARE_STAMP_PERIOD, self.engine.ordinal, self.engine.draw)?;
         writeln!(
             f,
-            "power: governor {} budget {} demand S{} utilization {} effective S{} temperature_mc {} updates {} sensor_errors {}",
+            "power: governor {} budget {} demand S{} utilization {} effective S{} temperature_mc {} updates {} sensor_errors {} clpc_cap_mw {} clpc_cap_level {}",
             self.power.governor,
             self.power.budget,
             self.power.utilization.demand,
             self.power.utilization.average,
             self.power.effective, self.power.temperature_mc, self.power.updates,
-            self.power.sensor_errors
+            self.power.sensor_errors,
+            self.power.clpc_cap_mw,
+            self.power.clpc_cap_level
         )?;
         writeln!(
             f,
